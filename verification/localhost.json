@@ -1,0 +1,19 @@
+{
+  "network": "localhost",
+  "chainId": 31337,
+  "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "tokenNote": "MockUSDC 自建测试代币（6 位小数），非真 USDC",
+  "featherLetter": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+  "feeRecipient": "0x5De787deDd9657713ae7B085b75E7c9d4BaCBb6b",
+  "charities": [
+    "0xe5BC147A16679f97C9e19CDA41688b1207151ec3",
+    "0xB259Afde0B6Ce72d6774e8d1EC893B45aB0ddd5e"
+  ],
+  "charitiesNote": "占位测试地址，非真实公益机构",
+  "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "deployTx": {
+    "token": "0x0d5fe4aa7153625572e43570d8dbd32d5086983a8c80ce7a321fa39b5031830f",
+    "featherLetter": "0x3d620a22d393ab733ae28cc1ba0dd9c8491cda8307ab3d42e278364f160d3e70"
+  },
+  "time": "2026-12-02T10:10:41.323Z"
+}
