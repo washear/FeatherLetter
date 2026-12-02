@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>羽书 FeatherLetter</title>
+<style>
+  body { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f7f5f0; color: #222; }
+  header { background: #8c2f1b; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  header h1 { font-size: 20px; margin: 0; }
+  header .sub { font-size: 12px; opacity: .85; }
+  main { max-width: 880px; margin: 0 auto; padding: 16px; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  nav button { padding: 8px 14px; border: 1px solid #8c2f1b; background: #fff; color: #8c2f1b; border-radius: 6px; cursor: pointer; }
+  nav button.active { background: #8c2f1b; color: #fff; }
+  section { background: #fff; border: 1px solid #e3ddd2; border-radius: 8px; padding: 16px; }
+  label { display: block; margin: 10px 0 4px; font-size: 14px; }
+  input, textarea, select { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+  textarea { min-height: 110px; }
+  .btn { margin-top: 12px; padding: 9px 18px; background: #8c2f1b; color: #fff; border: 0; border-radius: 6px; cursor: pointer; font-size: 14px; }
+  .btn.secondary { background: #555; }
+  .btn:disabled { opacity: .5; cursor: wait; }
+  .card { border: 1px solid #e3ddd2; border-radius: 8px; padding: 12px; margin: 10px 0; }
+  .card .meta { font-size: 12px; color: #666; }
+  .status { font-weight: bold; }
+  .note { background: #fdf6e3; border: 1px solid #eee0b5; padding: 10px; border-radius: 6px; font-size: 13px; }
+  #log { white-space: pre-wrap; font-size: 12px; color: #444; margin-top: 12px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .row .btn { margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>羽书 FeatherLetter</h1>
+    <div class="sub">付费发信、收钱阅读的去中心化通讯（第一版 · 测试环境）</div>
+  </div>
+  <div>
+    <span id="who">未连接钱包</span>
+    <button class="btn" id="connectBtn" style="margin:0">连接小狐狸</button>
+  </div>
+</header>
+<main>
+  <nav id="tabs">
+    <button data-tab="claim" class="active">注册认领</button>
+    <button data-tab="send">写信</button>
+    <button data-tab="inbox">收信箱</button>
+    <button data-tab="sent">已发信</button>
+    <button data-tab="pending">待认领名单</button>
+  </nav>
+
+  <section id="tab-claim">
+    <p>用任一标识认领你的羽书身份：邮箱、手机号、社交地址（如 twitter:@yourname）。能证明标识是你的，认领即成立。认领后，挂在该标识下的信自动归你。</p>
+    <label>标识（一行一个）</label>
+    <textarea id="claimIds" placeholder="you@example.com&#10;twitter:@yourname"></textarea>
+    <button class="btn" id="claimBtn">注册 / 认领</button>
+    <div id="myIdentity" style="margin-top:12px"></div>
+    <div id="claimable"></div>
+  </section>
+
+  <section id="tab-send" hidden>
+    <label>收信方式</label>
+    <select id="sendMode">
+      <option value="identifier">按标识写（不知道邮箱也能写；未认领的进待认领名单）</option>
+      <option value="address">按钱包地址写（对方已认领时用）</option>
+    </select>
+    <label id="targetLabel">收信人标识（如 twitter:@expert、姓名加单位、手机号）</label>
+    <input id="sendTarget" placeholder="twitter:@expert">
+    <label>信件正文</label>
+    <textarea id="sendBody" placeholder="写信……（正文加密后存 IPFS，链上只登记密文哈希）"></textarea>
+    <label>信款（USDC，下限 1）</label>
+    <input id="sendAmount" type="number" min="1" step="0.01" value="1">
+    <label>费用金（ETH，付链上手续费；收信人各步从此报销，用不完结算后退回。费用浮动，通常约 0.02 USDC 量级）</label>
+    <input id="sendFee" type="number" min="0" step="0.0005" value="0.001">
+    <p class="note">价格：信款全额归收信人；提成 1%，固定，另外付（信款 1 USDC 提成 0.01）；费用是链上手续费，浮动，付给 Base 链网络，不是付给羽书。</p>
+    <div id="sendCalc" class="meta"></div>
+    <button class="btn" id="sendBtn">付费发信</button>
+    <div id="notifyBox"></div>
+  </section>
+
+  <section id="tab-inbox" hidden>
+    <p>按金额从高到低排列。先读信，再决定收下或捐赠；不收不捐，钱一直锁在合约里，不退回。</p>
+    <button class="btn secondary" id="inboxRefresh">刷新收信箱</button>
+    <div id="inboxList"></div>
+  </section>
+
+  <section id="tab-sent" hidden>
+    <button class="btn secondary" id="sentRefresh">刷新已发信</button>
+    <div id="sentList"></div>
+  </section>
+
+  <section id="tab-pending" hidden>
+    <p>公开名单：只列标识、件数、金额，不露信件内容。看到自己的标识，来认领，信和钱一并交付。</p>
+    <button class="btn secondary" id="pendingRefresh">刷新名单</button>
+    <div id="pendingList"></div>
+  </section>
+
+  <div id="log"></div>
+</main>
+<script src="ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
