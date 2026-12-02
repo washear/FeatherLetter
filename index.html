@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>羽书 FeatherLetter — 付费发信、收钱阅读的去中心化通讯</title>
+<meta name="description" content="羽书：付钱，能联系到想联系但是不知道联系方式的人，并且保证他读信。去中心化，没有内容审查。">
+<style>
+  :root{
+    --paper:#faf6ef; --ink:#22201c; --muted:#6f6a5e; --accent:#b03a2e;
+    --card:#fffdf8; --line:#e5ddcd;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;
+    line-height:1.9; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px 64px}
+  header{text-align:center;padding:72px 0 8px}
+  .seal{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:92px;height:92px;background:var(--accent);color:#fdf6ec;
+    font-size:52px;font-weight:700;border-radius:14px;
+    transform:rotate(-3deg);
+    box-shadow:0 6px 22px rgba(176,58,46,.35), inset 0 0 0 3px rgba(253,246,236,.35);
+    letter-spacing:0;line-height:1;
+  }
+  h1{font-size:40px;letter-spacing:.14em;margin-top:26px;font-weight:700}
+  h1 .en{display:block;font-size:15px;letter-spacing:.42em;color:var(--muted);margin-top:6px;font-family:Georgia,serif;font-weight:400}
+  .tagline{margin-top:16px;font-size:18px;color:var(--ink)}
+  .from{margin-top:8px;font-size:13.5px;color:var(--muted)}
+  .feather{display:block;margin:30px auto 0;opacity:.55}
+  section{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:30px 34px;margin-top:28px;
+    box-shadow:0 2px 10px rgba(60,50,30,.05);
+  }
+  h2{
+    font-size:21px;letter-spacing:.2em;font-weight:700;margin-bottom:14px;
+    padding-bottom:10px;border-bottom:2px solid var(--accent);display:inline-block;padding-right:14px;
+  }
+  p{margin:10px 0;font-size:16.5px}
+  .purpose{
+    font-size:19px;font-weight:700;background:#f7efe0;border-left:4px solid var(--accent);
+    padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0;
+  }
+  ol,ul{margin:10px 0 10px 1.4em;font-size:16.5px}
+  li{margin:7px 0}
+  li b{color:var(--accent)}
+  .price li{margin:10px 0}
+  .who{font-weight:700;color:var(--accent)}
+  .status{
+    text-align:center;color:var(--muted);font-size:15px;margin-top:34px;
+  }
+  footer{
+    text-align:center;margin-top:44px;color:var(--muted);font-size:14px;line-height:2;
+  }
+  footer a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+  @media (max-width:560px){
+    h1{font-size:32px}
+    section{padding:24px 20px}
+    .seal{width:76px;height:76px;font-size:43px}
+    header{padding-top:52px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="seal">羽</div>
+    <h1>羽书<span class="en">FEATHERLETTER</span></h1>
+    <p class="tagline">付费发信、收钱阅读的去中心化通讯</p>
+    <p class="from">「羽书」是古词：羽书即檄书，插羽于书，言急也（《汉书》颜师古注）。凭羽书号联系。</p>
+    <svg class="feather" width="120" height="26" viewBox="0 0 120 26" fill="none" stroke="#b03a2e" stroke-width="1.6" stroke-linecap="round">
+      <path d="M6 22 C 40 4, 84 2, 114 6"/>
+      <path d="M6 22 L 26 12 M20 18 L 44 8 M40 15 L 66 5 M64 12 L 90 5"/>
+    </svg>
+  </header>
+
+  <section>
+    <h2>项目目的</h2>
+    <p>想联系的人，联系方式不公开，信发不出去；信发了出去，也不知道对方看没看；广告付了钱，不知道有没有人看。</p>
+    <p class="purpose">羽书的目的：付钱，能联系到想联系但是不知道联系方式的人，并且保证他读信。</p>
+    <p>办法是让信带着钱走：发信人付费，钱先锁在链上合约里；收信人读了信，自己决定收下这笔钱，或者捐赠给公益。收钱这个动作，就是给发信人的已读确认。广告同理，收信人看了之后收钱，广告费直接付给收信人。</p>
+  </section>
+
+  <section>
+    <h2>去中心化</h2>
+    <p>羽书没有中心服务器，没有人管理，没有内容审查：平台不看、不审、不删任何信件。</p>
+    <p>色情、非法等敏感信息，由用户自己屏蔽。软件提供过滤与屏蔽工具：屏蔽谁、过滤什么，用户自己定。</p>
+    <p>发信人身份经过验证，链上留痕，文责自负。</p>
+  </section>
+
+  <section>
+    <h2>功能</h2>
+    <ol>
+      <li><b>注册认领</b>：用电子邮件登录，能登录邮箱即为本人。注册生成羽书号，凭号联系，邮箱不公开。社交账号验证后可绑到同一个羽书号名下。</li>
+      <li><b>付费写信</b>：凭任一已知标识（姓名加单位、手机号、社交地址）写信，不需要知道对方邮箱。一信一对象，逐封付费，不设群发。</li>
+      <li><b>送达</b>：对方已认领，信走邮件直达；未认领，信加密后上链暂存，进公开的待认领名单（只列标识、件数、金额，不露内容）。</li>
+      <li><b>托管放款</b>：钱随信走，先锁在合约里，收信人读信之后才放款。</li>
+      <li><b>读后处置</b>：收信人先读信，再决定收下，或者捐赠给公益。不收又不捐的，钱永久锁在合约里，不退回。</li>
+      <li><b>状态显示</b>：发信人一侧每封信显示：未读、已读已收钱、已读没收钱、已读已捐赠。</li>
+      <li><b>通知</b>：发信人在自己的社交媒体公开发帖，点名收信人，附认领链接。不私信、不留言、不发邮件打扰对方。</li>
+    </ol>
+    <p>二期以后：公开信、精准投递、发文章、销售红包。</p>
+  </section>
+
+  <section>
+    <h2>价格</h2>
+    <p>一封信的钱，就三项：</p>
+    <ul class="price">
+      <li><b>信款</b>：1 USDC 起，全额归收信人。</li>
+      <li><b>提成</b>：1%，固定。发信人另外付，付给羽书。</li>
+      <li><b>费用</b>：链上手续费，浮动，每封约 0.01 到 0.5 USDC，通常约 0.02 USDC。付给 Base 链网络，不是付给羽书。发信人出，预付，多退。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>怎样使用</h2>
+    <p><span class="who">发信人</span>：登录注册，得到羽书号 → 钱包里备好 USDC → 写信，填对方的已知标识和金额，随信附链上手续费 → 在自己的社交媒体发通知帖 → 在「已发信」里看对方读没读、怎样处置。</p>
+    <p><span class="who">收信人</span>：在待认领名单或通知帖里看到有信等自己 → 认领（登录邮箱，或验证社交账号并发帖公布羽书号）→ 读信 → 决定收下或捐赠。收信各步的手续费由发信人出，收信人零成本。</p>
+  </section>
+
+  <p class="status">开发状态：设计定版完成，开发中。第一版只做网页版。</p>
+
+  <footer>
+    项目主页与代码：<a href="https://github.com/washear/FeatherLetter">github.com/washear/FeatherLetter</a><br>
+    羽书 FeatherLetter
+  </footer>
+
+</div>
+</body>
+</html>
