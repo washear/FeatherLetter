@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeatherLetter — Bring the letter to Garcia</title>
+<style>
+  :root{
+    --paper:#faf6ef; --ink:#22201c; --muted:#6f6a5e; --accent:#b03a2e;
+    --card:#fffdf8; --line:#e5ddcd;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;
+    line-height:1.9; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px 64px}
+  header{text-align:center;padding:72px 0 8px}
+  .seal{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:92px;height:92px;background:var(--accent);color:#fdf6ec;
+    font-size:52px;font-weight:700;border-radius:14px;
+    transform:rotate(-3deg);
+    box-shadow:0 6px 22px rgba(176,58,46,.35), inset 0 0 0 3px rgba(253,246,236,.35);
+    letter-spacing:0;line-height:1;
+  }
+  h1{font-size:40px;letter-spacing:.14em;margin-top:26px;font-weight:700}
+  h1 .en{display:block;font-size:15px;letter-spacing:.42em;color:var(--muted);margin-top:6px;font-family:Georgia,serif;font-weight:400}
+  .tagline{margin-top:16px;font-size:18px;color:var(--ink)}
+  .from{margin-top:8px;font-size:13.5px;color:var(--muted)}
+  .feather{display:block;margin:30px auto 0;opacity:.55}
+  .logo{display:block;margin:0 auto;width:330px;max-width:84%;height:auto}
+  .slogan{font-size:27px;letter-spacing:.32em;color:var(--accent);font-weight:700;margin-top:18px;text-indent:.32em}
+  section{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:30px 34px;margin-top:28px;
+    box-shadow:0 2px 10px rgba(60,50,30,.05);
+  }
+  h2{
+    font-size:21px;letter-spacing:.2em;font-weight:700;margin-bottom:14px;
+    padding-bottom:10px;border-bottom:2px solid var(--accent);display:inline-block;padding-right:14px;
+  }
+  p{margin:10px 0;font-size:16.5px}
+  .purpose{
+    font-size:19px;font-weight:700;background:#f7efe0;border-left:4px solid var(--accent);
+    padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0;
+  }
+  ol,ul{margin:10px 0 10px 1.4em;font-size:16.5px}
+  li{margin:7px 0}
+  li b{color:var(--accent)}
+  .price li{margin:10px 0}
+  .who{font-weight:700;color:var(--accent)}
+  .status{
+    text-align:center;color:var(--muted);font-size:15px;margin-top:34px;
+  }
+  footer{
+    text-align:center;margin-top:44px;color:var(--muted);font-size:14px;line-height:2;
+  }
+  footer a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+  @media (max-width:560px){
+    h1{font-size:32px}
+    section{padding:24px 20px}
+    .seal{width:76px;height:76px;font-size:43px}
+    header{padding-top:52px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="text-align:right;font-size:14px;margin:0 0 6px"><a href="../">中文</a> · <a href="./">English</a></p>
+  <header>
+    <img class="logo" src="../logo.png" alt="FeatherLetter">
+    <h1>FeatherLetter<span class="en">羽书</span></h1>
+    <p class="slogan">Bring the letter to Garcia</p>
+    <p class="tagline">Decentralized mail: you pay to send, they are paid to read</p>
+    <svg class="feather" width="120" height="24" viewBox="0 0 120 24" fill="none" stroke="#a33327" stroke-width="1.6" stroke-linecap="round">
+      <path d="M4 20 C 40 6, 80 4, 116 8"/>
+      <path d="M30 14 l-4 6 M55 10 l-3 7 M82 8 l-2 6"/>
+    </svg>
+  </header>
+
+  <section class="purpose">
+    <p>Pay to reach the person you want to reach — someone whose contact details you don't have — and make sure they read your letter.</p>
+  </section>
+
+  <section>
+    <h2>Decentralized</h2>
+    <p>FeatherLetter needs no server. Nobody runs it, nobody manages it, there is no censorship — you are responsible for what you write. The protocol runs by itself: email delivers, the blockchain registers claims, settles payments and releases funds after reading.</p>
+    <p>Filtering and blocking tools are provided in the app; what you filter is your own choice. Senders are verified identities with on-chain records, and bear responsibility for what they send.</p>
+  </section>
+
+  <section>
+    <h2>Features</h2>
+    <ul>
+      <li><b>Paid letters, guaranteed read</b>: the money travels with the letter and is locked in a smart contract. The recipient reads first, then decides to take the money or donate it.</li>
+      <li><b>Reach anyone</b>: you don't need their email address. Write to any identifier you know — a name plus organization, a social media address — and the letter waits on the public claim list until they claim it.</li>
+      <li><b>Replies are free</b>: once a conversation starts, continuing on the same topic costs nothing. Only a brand-new letter is paid.</li>
+      <li><b>Two-party privacy</b>: correspondence between the two parties is encrypted; nobody else can read it.</li>
+      <li><b>Open letters</b>: you can also write a public letter that anyone can read; the recipient is still paid for reading it.</li>
+      <li><b>Targeted delivery</b>: send by industry, region and other attributes — still one letter, one recipient, paid per letter.</li>
+      <li><b>Ads that prove they were read</b>: with ad letters, the recipient is paid after reading — payment is proof the ad was actually seen.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Price</h2>
+    <ul>
+      <li><b>Letter payment</b>: from 1 USDC, paid in full to the recipient.</li>
+      <li><b>Commission</b>: a fixed 1%, paid by the sender on top, to FeatherLetter.</li>
+      <li><b>Network fee</b>: the Base network fee, floating — about 0.01 to 0.5 USDC per letter, typically around 0.02 USDC. Paid to the Base network, not to FeatherLetter. Prepaid by the sender; any unused part is refunded.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How to use</h2>
+    <p><span class="who">Requirement</span>: your own wallet (MetaMask). You keep your private keys yourself; FeatherLetter never touches them.</p>
+    <p>Three steps:</p>
+    <ol>
+      <li><b>Top up</b>: buy USDC on an exchange and put it in your wallet.</li>
+      <li><b>Send</b>: write your letter, enter any identifier you know for the recipient and the amount, confirm payment. The money is locked in the contract; the letter is delivered — or, if the recipient hasn't claimed their identity yet, stored encrypted and listed on the public claim list.</li>
+      <li><b>Notify</b>: post on your own social media naming the recipient, with the claim link, telling them a letter is waiting.</li>
+    </ol>
+    <p><span class="who">Receiving</span>: see the notice, or find your letter on the claim list → claim it → read → take the money or donate it. Receiving costs nothing; the sender prepaid the fees.</p>
+  </section>
+
+  <section>
+    <h2>Project structure</h2>
+    <ul>
+      <li><span class="who">Where the web app lives</span>: the canonical copy lives on IPFS; the code is open source on GitHub and anyone can host a copy. A domain name is only an entrance.</li>
+      <li><span class="who">Where identities and records live</span>: FeatherLetter numbers, claim registrations and the status of every letter are recorded in a smart contract on the Base blockchain — public and verifiable.</li>
+      <li><span class="who">Where letter content lives</span>: the text is encrypted and stored on IPFS; only a hash goes on chain. Only the two parties can decrypt and read it. Unclaimed letters are stored the same way and shown on the public claim list — the list shows only the identifier, the count and the amount, never the content.</li>
+      <li><span class="who">Where the money lives</span>: in exactly two places — your own wallet, and the smart contract. Sending locks the money in the contract; after reading, it is released by the rules. The platform has no collection account and never handles money. On release, the contract automatically sends the commission to the commission address (a multisig wallet).</li>
+      <li><span class="who">Where your wallet lives</span>: your MetaMask wallet lives on your own device, and your private keys stay with you. FeatherLetter has no server storing wallets and cannot touch anyone's keys.</li>
+    </ul>
+  </section>
+
+  <p class="status">Status: design finalized, under development. Version 1 is web only.</p>
+
+  <footer>
+    Project home &amp; code: <a href="https://github.com/washear/FeatherLetter">github.com/washear/FeatherLetter</a><br>
+    FeatherLetter — bring the letter to Garcia.
+  </footer>
+</div>
+</body>
+</html>
