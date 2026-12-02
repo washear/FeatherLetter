@@ -1,0 +1,29 @@
+{
+  "name": "featherletter",
+  "version": "1.0.0",
+  "description": "羽书 FeatherLetter 第一版：合约 + 网页版前端（测试链）",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "seal": "node scripts/seal-service.js",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "e2e:local": "hardhat run scripts/e2e.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network baseSepolia",
+    "e2e:sepolia": "hardhat run scripts/e2e.js --network baseSepolia"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^5.1.0",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.15.0",
+    "hardhat": "^2.28.6"
+  }
+}
